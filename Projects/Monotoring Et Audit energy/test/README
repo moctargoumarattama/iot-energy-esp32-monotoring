@@ -1,0 +1,162 @@
+
+This directory is intended for PlatformIO Test Runner and project tests.
+
+Unit Testing is a software testing method by which individual units of
+source code, sets of one or more MCU program modules together with associated
+control data, usage procedures, and operating procedures, are tested to
+determine whether they are fit for use. Unit testing finds problems early
+in the development cycle.
+
+More information about PlatformIO Unit Testing:
+- https://docs.platformio.org/en/latest/advanced/unit-testing/index.html
+
+
+
+
+& "C:\Users\hp\AppData\Roaming\Python\Python311\Scripts\pio.exe" device monitor --baud 115200
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Parfait, on va faire ça proprement et sans confusion.
+
+👉 Tu as déjà la bonne commande pour **voir les logs**, mais il te manque l’étape **upload + démarrage firmware**.
+
+---
+
+# ⚡ 1. COMMANDES À FAIRE (ordre exact)
+
+### 👉 Va dans ton projet ESP32
+
+```powershell
+cd "C:\Users\hp\Desktop\PlatformIO\Projects\Monotoring Et Audit energy"
+```
+
+---
+
+## 🔥 Étape 1 — Compiler
+
+```powershell
+& "C:\Users\hp\AppData\Roaming\Python\Python311\Scripts\pio.exe" run
+```
+
+👉 attendu :
+
+```
+SUCCESS
+```
+
+---
+
+## 🚀 Étape 2 — Upload sur ESP32
+
+```powershell
+& "C:\Users\hp\AppData\Roaming\Python\Python311\Scripts\pio.exe" run --target upload
+```
+
+👉 ça va :
+
+* envoyer le code dans l’ESP32
+* redémarrer la carte
+
+---
+
+## 📡 Étape 3 — Voir les logs (ce que tu as déjà)
+
+```powershell
+& "C:\Users\hp\AppData\Roaming\Python\Python311\Scripts\pio.exe" device monitor --baud 115200
+```
+
+---
+
+# 🎯 CE QUE TU DOIS VOIR
+
+Dans le terminal :
+
+```
+Connexion WiFi....
+WiFi connecte !
+IP ESP32 : 192.xxx.xxx.xxx
+
+POST /api/ingest -> 200
+```
+
+👉 ET ENSUITE toutes les 5 secondes :
+
+```
+temp: 28.5
+presence: true
+fan_on: false
+POST /api/ingest -> 200
+```
+
+---
+
+# ⚠️ SI ÇA NE MARCHE PAS
+
+### ❌ pas reconnu COM
+
+→ change port :
+
+```powershell
+pio device list
+```
+
+---
+
+### ❌ caractères bizarres
+
+→ mauvais baud rate
+👉 mets toujours :
+
+```
+115200
+```
+
+---
+
+### ❌ pas de POST
+
+→ Flask pas lancé
+
+```powershell
+python app.py
+```
+
+---
+
+# 🧠 RÉSUMÉ SIMPLE
+
+| Action   | Commande                           |
+| -------- | ---------------------------------- |
+| Compiler | `pio run`                          |
+| Upload   | `pio run --target upload`          |
+| Logs     | `pio device monitor --baud 115200` |
+
+---
+
+# 🚀 PROCHAINE ÉTAPE
+
+Une fois que tu vois :
+
+👉 `POST /api/ingest -> 200`
+
+Dis-moi :
+
+👉 *“ça envoie”*
+
+Et on passe au **test capteurs réel (DHT + PIR)** 🔥
